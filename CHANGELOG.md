@@ -2,6 +2,16 @@
 
 Historial de versiones gestionado automáticamente bajo el esquema **M.F.H** (`Manual.Features.Hotfix`).
 
+## [0.5.2] - 2026-12-07
+
+### Hotfixes (PATCH)
+- fix: mostrar la descripción del curso activo en el modal ([#8](https://github.com/EdgarJo26/test-versions/pull/8)) — @EdgarJo26
+
+## [0.5.1] - 2026-12-07
+
+### Hotfixes (PATCH)
+- fix: mejorar la presentación de la tabla de usuarios en el modal de c… ([#7](https://github.com/EdgarJo26/test-versions/pull/7)) — @EdgarJo26
+
 ## [0.5.0] - 2026-12-07
 
 ### Features (MINOR)
