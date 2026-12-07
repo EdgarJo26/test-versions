@@ -2,6 +2,11 @@
 
 Historial de versiones gestionado automáticamente bajo el esquema **M.F.H** (`Manual.Features.Hotfix`).
 
+## [0.1.1] - 2026-12-07
+
+### Hotfixes (PATCH)
+- fix: corregir formato de fecha de nacimiento en la generación de usua… ([#2](https://github.com/EdgarJo26/test-versions/pull/2)) — @EdgarJo26
+
 ## [0.1.0] - 2026-12-07
 
 ### Features (MINOR)
