@@ -4,8 +4,8 @@
   "regenerate": "Regenerate data",
   "search": "Search user...",
   "headers": {
-    "firstName": "First Name",
-    "lastName": "Last Name",
+    "username": "Username",
+    "fullName": "Last Name, First Name",
     "birthDate": "Birth Date",
     "email": "Email"
   }

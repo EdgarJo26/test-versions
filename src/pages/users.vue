@@ -59,8 +59,8 @@
 
   interface UserRecord {
     id: number
-    firstName: string
-    lastName: string
+    username: string
+    fullName: string
     birthDate: string
     email: string
   }
@@ -70,8 +70,8 @@
   const { t } = useI18n()
 
   const headers = computed(() => [
-    { title: t('users.headers.firstName'), key: 'firstName' },
-    { title: t('users.headers.lastName'), key: 'lastName' },
+    { title: t('users.headers.username'), key: 'username' },
+    { title: t('users.headers.fullName'), key: 'fullName' },
     { title: t('users.headers.birthDate'), key: 'birthDate' },
     { title: t('users.headers.email'), key: 'email' },
   ])
@@ -98,12 +98,13 @@
       const firstName = capitalize(lorem.generateWords(1))
       const lastName = capitalize(lorem.generateWords(1))
       const domain = lorem.generateWords(1).replace(/[^a-z]/gi, '').toLowerCase() || 'example'
-      const email = `${firstName.toLowerCase()}.${lastName.toLowerCase()}${index + 1}@${domain}.com`
+      const username = `${firstName.toLowerCase()}.${lastName.toLowerCase()}${index + 1}`
+      const email = `${username}@${domain}.com`
 
       return {
         id: index + 1,
-        firstName,
-        lastName,
+        username,
+        fullName: `${lastName}, ${firstName}`,
         birthDate: generateBirthDate(),
         email,
       }
