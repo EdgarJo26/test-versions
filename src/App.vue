@@ -16,6 +16,10 @@
           {{ t('nav.users') }}
         </v-btn>
 
+        <v-btn prepend-icon="mdi-book-open-variant-outline" to="/courses" variant="text">
+          {{ t('nav.courses') }}
+        </v-btn>
+
         <v-menu>
           <template #activator="{ props }">
             <v-btn

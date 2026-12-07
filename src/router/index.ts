@@ -6,6 +6,7 @@
 
 // Composables
 import { createRouter, createWebHistory } from 'vue-router'
+import Courses from '@/pages/courses.vue'
 import Index from '@/pages/index.vue'
 import Users from '@/pages/users.vue'
 
@@ -21,6 +22,11 @@ const router = createRouter({
       path: '/users',
       name: 'users',
       component: Users,
+    },
+    {
+      path: '/courses',
+      name: 'courses',
+      component: Courses,
     },
   ],
 })

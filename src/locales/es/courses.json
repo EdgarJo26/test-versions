@@ -1,0 +1,36 @@
+{
+  "title": "Cursos de prueba",
+  "subtitle": "Listado de {count} cursos generados con lorem-ipsum para pruebas.",
+  "addCourse": "Agregar curso",
+  "regenerate": "Regenerar datos",
+  "search": "Buscar curso...",
+  "selectedFilter": "Mostrando curso vinculado: {name}",
+  "showAll": "Ver todos",
+  "headers": {
+    "name": "Nombre",
+    "description": "Descripción",
+    "actions": "Acciones"
+  },
+  "actions": {
+    "menu": "Acciones del curso",
+    "viewUsers": "Ver lista de usuarios registrados",
+    "editCourse": "Editar curso",
+    "deleteCourse": "Borrar curso"
+  },
+  "modal": {
+    "title": "Usuarios registrados",
+    "total": "{count} registrados",
+    "empty": "No hay usuarios registrados en este curso.",
+    "close": "Cerrar"
+  },
+  "createModal": {
+    "title": "Agregar curso",
+    "editTitle": "Editar curso",
+    "nameLabel": "Nombre",
+    "descriptionLabel": "Descripción",
+    "requiredError": "Este campo es obligatorio.",
+    "cancel": "Cancelar",
+    "save": "Guardar",
+    "update": "Guardar cambios"
+  }
+}

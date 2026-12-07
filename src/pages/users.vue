@@ -7,7 +7,7 @@
         </h1>
 
         <p class="text-body-2 text-medium-emphasis mt-1">
-          {{ t('users.subtitle', { count: users.length }) }}
+          {{ t('users.subtitle', { count: userRows.length }) }}
         </p>
       </div>
 
@@ -37,7 +37,7 @@
 
       <v-data-table
         :headers="headers"
-        :items="users"
+        :items="userRows"
         :items-per-page="10"
         :items-per-page-options="[10, 15, 30]"
         :search="search"
@@ -47,74 +47,48 @@
             {{ item.email }}
           </a>
         </template>
+
+        <template #item.courseName="{ item }">
+          <router-link
+            v-if="item.courseId !== null && item.courseName"
+            class="d-inline-flex align-center ga-1 text-primary text-decoration-none font-weight-medium"
+            :to="{ name: 'courses', query: { courseId: String(item.courseId) } }"
+          >
+            <v-icon icon="mdi-book-open-variant-outline" size="small" />
+            <span>{{ item.courseName }}</span>
+          </router-link>
+        </template>
       </v-data-table>
     </v-card>
   </v-container>
 </template>
 
 <script lang="ts" setup>
-  import { LoremIpsum } from 'lorem-ipsum'
   import { computed, ref } from 'vue'
   import { useI18n } from 'vue-i18n'
-
-  interface UserRecord {
-    id: number
-    username: string
-    fullName: string
-    birthDate: string
-    email: string
-  }
-
-  const USERS_COUNT = 30
+  import { useMockDataStore } from '@/stores/mockData'
 
   const { t } = useI18n()
+  const store = useMockDataStore()
+
+  const search = ref('')
 
   const headers = computed(() => [
     { title: t('users.headers.username'), key: 'username' },
     { title: t('users.headers.fullName'), key: 'fullName' },
     { title: t('users.headers.birthDate'), key: 'birthDate' },
     { title: t('users.headers.email'), key: 'email' },
+    { title: t('users.headers.course'), key: 'courseName' },
   ])
 
-  const lorem = new LoremIpsum()
-
-  function capitalize (word: string): string {
-    const clean = word.replace(/[^a-z]/gi, '').toLowerCase()
-    return clean.charAt(0).toUpperCase() + clean.slice(1)
-  }
-
-  function generateBirthDate (): string {
-    const year = lorem.generator.generateRandomInteger(1965, 2005)
-    const month = lorem.generator.generateRandomInteger(1, 12)
-    const maxDay = new Date(year, month, 0).getDate()
-    const day = lorem.generator.generateRandomInteger(1, maxDay)
-    const mm = String(month).padStart(2, '0')
-    const dd = String(day).padStart(2, '0')
-    return `${dd}/${mm}/${year}`
-  }
-
-  function generateUsers (count: number): UserRecord[] {
-    return Array.from({ length: count }, (_, index) => {
-      const firstName = capitalize(lorem.generateWords(1))
-      const lastName = capitalize(lorem.generateWords(1))
-      const domain = lorem.generateWords(1).replace(/[^a-z]/gi, '').toLowerCase() || 'example'
-      const username = `${firstName.toLowerCase()}.${lastName.toLowerCase()}${index + 1}`
-      const email = `${username}@${domain}.com`
-
-      return {
-        id: index + 1,
-        username,
-        fullName: `${lastName}, ${firstName}`,
-        birthDate: generateBirthDate(),
-        email,
-      }
-    })
-  }
-
-  const search = ref('')
-  const users = ref<UserRecord[]>(generateUsers(USERS_COUNT))
+  const userRows = computed(() =>
+    store.users.map(user => ({
+      ...user,
+      courseName: user.courseId === null ? '' : (store.coursesById.get(user.courseId)?.name ?? ''),
+    })),
+  )
 
   function regenerateUsers () {
-    users.value = generateUsers(USERS_COUNT)
+    store.regenerateUsers()
   }
 </script>
