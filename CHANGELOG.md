@@ -2,6 +2,11 @@
 
 Historial de versiones gestionado automáticamente bajo el esquema **M.F.H** (`Manual.Features.Hotfix`).
 
+## [0.3.0] - 2026-12-07
+
+### Features (MINOR)
+- feat: agregar archivos de traducción en inglés y español para la aplicación ([#4](https://github.com/EdgarJo26/test-versions/pull/4)) — @EdgarJo26
+
 ## [0.2.0] - 2026-12-07
 
 ### Features (MINOR)
