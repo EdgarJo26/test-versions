@@ -191,30 +191,32 @@
             {{ t('courses.modal.empty') }}
           </v-alert>
 
-          <v-table v-else density="comfortable">
-            <thead>
-              <tr>
-                <th>{{ t('users.headers.username') }}</th>
-                <th>{{ t('users.headers.fullName') }}</th>
-                <th>{{ t('users.headers.birthDate') }}</th>
-                <th>{{ t('users.headers.email') }}</th>
-              </tr>
-            </thead>
+          <v-sheet v-else border class="pa-4" rounded="lg">
+            <v-table density="comfortable">
+              <thead>
+                <tr>
+                  <th>{{ t('users.headers.username') }}</th>
+                  <th>{{ t('users.headers.fullName') }}</th>
+                  <th>{{ t('users.headers.birthDate') }}</th>
+                  <th>{{ t('users.headers.email') }}</th>
+                </tr>
+              </thead>
 
-            <tbody>
-              <tr v-for="user in activeCourseUsers" :key="user.id">
-                <td>{{ user.username }}</td>
-                <td>{{ user.fullName }}</td>
-                <td>{{ user.birthDate }}</td>
+              <tbody>
+                <tr v-for="user in activeCourseUsers" :key="user.id">
+                  <td>{{ user.username }}</td>
+                  <td>{{ user.fullName }}</td>
+                  <td>{{ user.birthDate }}</td>
 
-                <td>
-                  <a class="text-primary text-decoration-none" :href="`mailto:${user.email}`">
-                    {{ user.email }}
-                  </a>
-                </td>
-              </tr>
-            </tbody>
-          </v-table>
+                  <td>
+                    <a class="text-primary text-decoration-none" :href="`mailto:${user.email}`">
+                      {{ user.email }}
+                    </a>
+                  </td>
+                </tr>
+              </tbody>
+            </v-table>
+          </v-sheet>
         </v-card-text>
 
         <v-divider />
