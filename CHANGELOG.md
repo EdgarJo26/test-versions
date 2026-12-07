@@ -2,6 +2,11 @@
 
 Historial de versiones gestionado automáticamente bajo el esquema **M.F.H** (`Manual.Features.Hotfix`).
 
+## [0.2.0] - 2026-12-07
+
+### Features (MINOR)
+- feat: agregar soporte para múltiples idiomas y traducciones en la aplicación ([#3](https://github.com/EdgarJo26/test-versions/pull/3)) — @EdgarJo26
+
 ## [0.1.1] - 2026-12-07
 
 ### Hotfixes (PATCH)
