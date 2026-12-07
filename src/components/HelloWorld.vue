@@ -9,7 +9,7 @@
       />
 
       <div class="mb-8 text-center">
-        <div class="text-body-medium font-weight-light mb-n1">Welcome to</div>
+        <div class="text-body-medium font-weight-light mb-n1">{{ t('home.welcome') }}</div>
         <div class="text-display-medium font-weight-bold">Vuetify</div>
       </div>
 
@@ -23,7 +23,7 @@
             variant="tonal"
           >
             <template #prepend>
-              <v-avatar icon="mdi-rocket-launch-outline" size="60" variant="tonal" class="ml-2 mr-4" />
+              <v-avatar class="ml-2 mr-4" icon="mdi-rocket-launch-outline" size="60" variant="tonal" />
             </template>
 
             <template #image>
@@ -31,12 +31,12 @@
             </template>
 
             <template #title>
-              <div class="my-title my-uppercase text-headline-medium font-weight-bold">Get started</div>
+              <div class="my-title my-uppercase text-headline-medium font-weight-bold">{{ t('home.getStarted') }}</div>
             </template>
 
             <template #subtitle>
               <div class="text-body-large">
-                Change this page by updating <v-kbd>{{ `<HelloWorld />` }}</v-kbd> in <v-kbd>components/HelloWorld.vue</v-kbd>.
+                {{ t('home.subtitlePrefix') }} <v-kbd>{{ `<HelloWorld />` }}</v-kbd> {{ t('home.subtitleIn') }} <v-kbd>components/HelloWorld.vue</v-kbd>.
               </div>
             </template>
           </v-card>
@@ -56,7 +56,7 @@
             variant="tonal"
           >
             <template #prepend>
-              <v-avatar :icon="link.icon" size="60" variant="tonal" class="ml-2 mr-4" />
+              <v-avatar class="ml-2 mr-4" :icon="link.icon" size="60" variant="tonal" />
             </template>
           </v-card>
         </v-col>
@@ -66,30 +66,35 @@
 </template>
 
 <script setup lang="ts">
-  const links = [
+  import { computed } from 'vue'
+  import { useI18n } from 'vue-i18n'
+
+  const { t } = useI18n()
+
+  const links = computed(() => [
     {
       href: 'https://vuetifyjs.com/',
       icon: 'mdi-text-box-outline',
-      subtitle: 'Learn about all things Vuetify in our documentation.',
-      title: 'Documentation',
+      subtitle: t('home.links.docsSubtitle'),
+      title: t('home.links.docsTitle'),
     },
     {
       href: 'https://vuetifyjs.com/introduction/why-vuetify/#feature-guides',
       icon: 'mdi-star-circle-outline',
-      subtitle: 'Explore available framework Features.',
-      title: 'Features',
+      subtitle: t('home.links.featuresSubtitle'),
+      title: t('home.links.featuresTitle'),
     },
     {
       href: 'https://vuetifyjs.com/components/all',
       icon: 'mdi-widgets-outline',
-      subtitle: 'Discover components in the API Explorer.',
-      title: 'Components',
+      subtitle: t('home.links.componentsSubtitle'),
+      title: t('home.links.componentsTitle'),
     },
     {
       href: 'https://discord.vuetifyjs.com',
       icon: 'mdi-account-group-outline',
-      subtitle: 'Connect with Vuetify developers.',
-      title: 'Community',
+      subtitle: t('home.links.communitySubtitle'),
+      title: t('home.links.communityTitle'),
     },
-  ]
+  ])
 </script>
