@@ -2,6 +2,11 @@
 
 Historial de versiones gestionado automáticamente bajo el esquema **M.F.H** (`Manual.Features.Hotfix`).
 
+## [0.5.0] - 2026-12-07
+
+### Features (MINOR)
+- feat: agregar funcionalidad de gestión de cursos y traducciones corre… ([#6](https://github.com/EdgarJo26/test-versions/pull/6)) — @EdgarJo26
+
 ## [0.4.0] - 2026-12-07
 
 ### Features (MINOR)
