@@ -1,0 +1,16 @@
+{
+  "welcome": "Bienvenido a",
+  "getStarted": "Comenzar",
+  "subtitlePrefix": "Cambia esta página actualizando",
+  "subtitleIn": "en",
+  "links": {
+    "docsTitle": "Documentación",
+    "docsSubtitle": "Aprende todo sobre Vuetify en nuestra documentación.",
+    "featuresTitle": "Características",
+    "featuresSubtitle": "Explora las características disponibles del framework.",
+    "componentsTitle": "Componentes",
+    "componentsSubtitle": "Descubre componentes en el Explorador de API.",
+    "communityTitle": "Comunidad",
+    "communitySubtitle": "Conecta con desarrolladores de Vuetify."
+  }
+}
