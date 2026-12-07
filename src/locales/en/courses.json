@@ -1,0 +1,36 @@
+{
+  "title": "Test Courses",
+  "subtitle": "List of {count} courses generated with lorem-ipsum for testing.",
+  "addCourse": "Add course",
+  "regenerate": "Regenerate data",
+  "search": "Search course...",
+  "selectedFilter": "Showing linked course: {name}",
+  "showAll": "Show all",
+  "headers": {
+    "name": "Name",
+    "description": "Description",
+    "actions": "Actions"
+  },
+  "actions": {
+    "menu": "Course actions",
+    "viewUsers": "View registered users",
+    "editCourse": "Edit course",
+    "deleteCourse": "Delete course"
+  },
+  "modal": {
+    "title": "Registered Users",
+    "total": "{count} registered",
+    "empty": "No users registered in this course.",
+    "close": "Close"
+  },
+  "createModal": {
+    "title": "Add Course",
+    "editTitle": "Edit Course",
+    "nameLabel": "Name",
+    "descriptionLabel": "Description",
+    "requiredError": "This field is required.",
+    "cancel": "Cancel",
+    "save": "Save",
+    "update": "Save changes"
+  }
+}

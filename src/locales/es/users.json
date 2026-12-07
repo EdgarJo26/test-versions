@@ -7,6 +7,7 @@
     "username": "Usuario",
     "fullName": "Apellido, Nombre",
     "birthDate": "Fecha de nacimiento",
-    "email": "Correo"
+    "email": "Correo",
+    "course": "Curso"
   }
 }
