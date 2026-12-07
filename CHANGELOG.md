@@ -2,6 +2,11 @@
 
 Historial de versiones gestionado automáticamente bajo el esquema **M.F.H** (`Manual.Features.Hotfix`).
 
+## [0.4.0] - 2026-12-07
+
+### Features (MINOR)
+- feat: actualizar campos de usuario a 'username' y 'fullName' en archivos de traducción y componente ([#5](https://github.com/EdgarJo26/test-versions/pull/5)) — @EdgarJo26
+
 ## [0.3.0] - 2026-12-07
 
 ### Features (MINOR)
