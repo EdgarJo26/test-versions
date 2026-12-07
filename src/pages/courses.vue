@@ -182,6 +182,10 @@
         <v-divider />
 
         <v-card-text class="pa-4">
+          <p class="text-body-2 text-medium-emphasis mb-4">
+            {{ activeCourse.description }}
+          </p>
+
           <v-alert
             v-if="activeCourseUsers.length === 0"
             density="comfortable"
