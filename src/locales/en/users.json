@@ -1,0 +1,12 @@
+{
+  "title": "Test Users",
+  "subtitle": "List of {count} records generated with lorem-ipsum for testing.",
+  "regenerate": "Regenerate data",
+  "search": "Search user...",
+  "headers": {
+    "firstName": "First Name",
+    "lastName": "Last Name",
+    "birthDate": "Birth Date",
+    "email": "Email"
+  }
+}
