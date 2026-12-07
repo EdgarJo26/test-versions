@@ -87,7 +87,7 @@
     const day = lorem.generator.generateRandomInteger(1, maxDay)
     const mm = String(month).padStart(2, '0')
     const dd = String(day).padStart(2, '0')
-    return `${year}-${mm}-${dd}`
+    return `${dd}/${mm}/${year}`
   }
 
   function generateUsers (count: number): UserRecord[] {
