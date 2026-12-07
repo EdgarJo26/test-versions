@@ -3,11 +3,11 @@
     <div class="d-flex flex-wrap align-center justify-space-between ga-4 mb-6">
       <div>
         <h1 class="text-h4 font-weight-bold">
-          Usuarios de prueba
+          {{ t('users.title') }}
         </h1>
 
         <p class="text-body-2 text-medium-emphasis mt-1">
-          Listado de {{ users.length }} registros generados con <code>lorem-ipsum</code> para pruebas.
+          {{ t('users.subtitle', { count: users.length }) }}
         </p>
       </div>
 
@@ -17,7 +17,7 @@
         variant="tonal"
         @click="regenerateUsers"
       >
-        Regenerar datos
+        {{ t('users.regenerate') }}
       </v-btn>
     </div>
 
@@ -28,7 +28,7 @@
           clearable
           density="compact"
           hide-details
-          label="Buscar usuario..."
+          :label="t('users.search')"
           prepend-inner-icon="mdi-magnify"
           single-line
           variant="outlined"
@@ -54,7 +54,8 @@
 
 <script lang="ts" setup>
   import { LoremIpsum } from 'lorem-ipsum'
-  import { ref } from 'vue'
+  import { computed, ref } from 'vue'
+  import { useI18n } from 'vue-i18n'
 
   interface UserRecord {
     id: number
@@ -66,12 +67,14 @@
 
   const USERS_COUNT = 30
 
-  const headers = [
-    { title: 'Nombre', key: 'firstName' },
-    { title: 'Apellido', key: 'lastName' },
-    { title: 'Fecha de nacimiento', key: 'birthDate' },
-    { title: 'Correo', key: 'email' },
-  ]
+  const { t } = useI18n()
+
+  const headers = computed(() => [
+    { title: t('users.headers.firstName'), key: 'firstName' },
+    { title: t('users.headers.lastName'), key: 'lastName' },
+    { title: t('users.headers.birthDate'), key: 'birthDate' },
+    { title: t('users.headers.email'), key: 'email' },
+  ])
 
   const lorem = new LoremIpsum()
 
