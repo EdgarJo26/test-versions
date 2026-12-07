@@ -166,7 +166,7 @@
       </v-card>
     </v-dialog>
 
-    <v-dialog v-model="usersDialog" max-width="760">
+    <v-dialog v-model="usersDialog" max-width="960">
       <v-card v-if="activeCourse" rounded="lg">
         <v-card-title class="d-flex align-center justify-space-between ga-2 pa-4">
           <div class="d-flex flex-column">
@@ -195,7 +195,7 @@
             {{ t('courses.modal.empty') }}
           </v-alert>
 
-          <v-sheet v-else border class="pa-4" rounded="lg">
+          <v-sheet v-else class="pa-4" rounded="lg">
             <v-table density="comfortable">
               <thead>
                 <tr>
