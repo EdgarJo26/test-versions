@@ -1,0 +1,220 @@
+name: Version Release (main)
+
+on:
+  pull_request:
+    branches:
+      - main
+    types:
+      - closed
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: "Tipo de incremento M.F.H (major=Manual, minor=Features, patch=Hotfix)"
+        required: true
+        default: "major"
+        type: choice
+        options:
+          - major
+          - minor
+          - patch
+      reason:
+        description: "Motivo del cambio de versión (se incluye en CHANGELOG y Release)"
+        required: false
+        default: ""
+        type: string
+
+concurrency:
+  group: version-release-main
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: read
+
+jobs:
+  release:
+    name: Incrementar versión y crear Release (main)
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (
+        github.event_name == 'pull_request' &&
+        github.event.pull_request.merged == true &&
+        !startsWith(github.event.pull_request.title, 'chore(release):')
+      )
+    runs-on: ubuntu-latest
+    env:
+      VERSION_FILE: package.json
+      CHANGELOG_FILE: CHANGELOG.md
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          token: ${{ secrets.RELEASE_TOKEN || secrets.GITHUB_TOKEN }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Calculate and apply version bump (M.F.H)
+        id: bump
+        env:
+          BUMP_TYPE: ${{ github.event_name == 'workflow_dispatch' && inputs.bump || '' }}
+          MANUAL_REASON: ${{ github.event_name == 'workflow_dispatch' && inputs.reason || '' }}
+          PR_LABELS_JSON: ${{ github.event_name == 'pull_request' && toJson(github.event.pull_request.labels.*.name) || '[]' }}
+          PR_NUMBER: ${{ github.event.pull_request.number || '' }}
+          PR_TITLE: ${{ github.event.pull_request.title || '' }}
+          PR_URL: ${{ github.event.pull_request.html_url || '' }}
+          PR_BRANCH: ${{ github.event.pull_request.head.ref || '' }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login || github.actor }}
+        run: node .github/scripts/bump-version.mjs
+
+      - name: Commit version bump and push tag
+        if: steps.bump.outputs.changed == 'true'
+        env:
+          NEW_TAG: ${{ steps.bump.outputs.tag }}
+          OLD_VERSION: ${{ steps.bump.outputs.old_version }}
+          NEW_VERSION: ${{ steps.bump.outputs.new_version }}
+          BUMP_LEVEL: ${{ steps.bump.outputs.bump }}
+        run: |
+          if git rev-parse "refs/tags/${NEW_TAG}" >/dev/null 2>&1; then
+            echo "El tag ${NEW_TAG} ya existe. Se omite la publicación duplicada."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add "$VERSION_FILE" "$CHANGELOG_FILE"
+          if git diff --cached --quiet; then
+            echo "No hay cambios para commitear."
+            exit 0
+          fi
+
+          git commit -m "chore(release): ${NEW_TAG} [skip ci]"
+          git tag -a "${NEW_TAG}" -m "Release ${NEW_TAG} (${BUMP_LEVEL}: ${OLD_VERSION} -> ${NEW_VERSION})"
+
+          git push origin main
+          git push origin "${NEW_TAG}"
+
+      - name: Create GitHub Release
+        if: steps.bump.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_TOKEN || secrets.GITHUB_TOKEN }}
+          NEW_TAG: ${{ steps.bump.outputs.tag }}
+          OLD_VERSION: ${{ steps.bump.outputs.old_version }}
+          NEW_VERSION: ${{ steps.bump.outputs.new_version }}
+          BUMP_LEVEL: ${{ steps.bump.outputs.bump }}
+          PR_NUMBER: ${{ github.event.pull_request.number || '' }}
+          PR_TITLE: ${{ github.event.pull_request.title || '' }}
+          PR_URL: ${{ github.event.pull_request.html_url || '' }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login || github.actor }}
+          MANUAL_REASON: ${{ github.event_name == 'workflow_dispatch' && inputs.reason || '' }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          if gh release view "$NEW_TAG" >/dev/null 2>&1; then
+            echo "El GitHub Release $NEW_TAG ya existe."
+            exit 0
+          fi
+
+          node -e '
+            const fs = require("node:fs");
+            const e = process.env;
+            const lines = e.EVENT_NAME === "workflow_dispatch"
+              ? [
+                  `## Release ${e.NEW_TAG} (\`${e.BUMP_LEVEL}\` — Manual)`,
+                  "",
+                  `- **Versión:** \`${e.OLD_VERSION}\` → \`${e.NEW_VERSION}\``,
+                  `- **Disparado por:** @${e.PR_AUTHOR}`,
+                  `- **Motivo:** ${e.MANUAL_REASON || "Incremento manual de versión"}`,
+                ]
+              : [
+                  `## Release ${e.NEW_TAG} (\`${e.BUMP_LEVEL}\`)`,
+                  "",
+                  `- **Versión:** \`${e.OLD_VERSION}\` → \`${e.NEW_VERSION}\``,
+                  `- **PR:** [#${e.PR_NUMBER}](${e.PR_URL}) — ${e.PR_TITLE}`,
+                  `- **Autor:** @${e.PR_AUTHOR}`,
+                ];
+            fs.writeFileSync("/tmp/release-notes.md", lines.join("\n"));
+          '
+
+          gh release create "$NEW_TAG" \
+            --target main \
+            --title "$NEW_TAG" \
+            --notes-file /tmp/release-notes.md
+
+      - name: Notify Teams on MAJOR release
+        if: steps.bump.outputs.changed == 'true' && steps.bump.outputs.bump == 'major'
+        env:
+          TEAMS_WEBHOOK: ${{ secrets.TEAMS_WEBHOOK }}
+          NEW_TAG: ${{ steps.bump.outputs.tag }}
+          OLD_VERSION: ${{ steps.bump.outputs.old_version }}
+          NEW_VERSION: ${{ steps.bump.outputs.new_version }}
+          ACTOR: ${{ github.event.pull_request.user.login || github.actor }}
+          REPO: ${{ github.repository }}
+        run: |
+          node -e '
+            (async () => {
+              const e = process.env;
+              if (!e.TEAMS_WEBHOOK) {
+                console.log("TEAMS_WEBHOOK no configurado. Se omite notificación a Teams.");
+                return;
+              }
+              const payload = {
+                type: "message",
+                attachments: [
+                  {
+                    contentType: "application/vnd.microsoft.card.adaptive",
+                    content: {
+                      type: "AdaptiveCard",
+                      $schema: "http://adaptivecards.io/schemas/adaptive-card.json",
+                      version: "1.2",
+                      summary: `🚨 Nuevo Release MAJOR (${e.NEW_TAG})`,
+                      body: [
+                        {
+                          type: "TextBlock",
+                          size: "Medium",
+                          weight: "Bolder",
+                          color: "Warning",
+                          text: `🚨 Release MAJOR publicado: ${e.NEW_TAG}`,
+                        },
+                        {
+                          type: "TextBlock",
+                          text: `Se publicó una nueva versión MAJOR (${e.OLD_VERSION} → ${e.NEW_VERSION}) en la rama main. Verifica la compatibilidad con el Backend antes de desplegar.`,
+                          wrap: true,
+                        },
+                        {
+                          type: "FactSet",
+                          facts: [
+                            { title: "Repositorio:", value: e.REPO },
+                            { title: "Versión:", value: e.NEW_TAG },
+                            { title: "Responsable:", value: e.ACTOR },
+                          ],
+                        },
+                      ],
+                      actions: [
+                        {
+                          type: "Action.OpenUrl",
+                          title: "Ver Release en GitHub",
+                          url: `https://github.com/${e.REPO}/releases/tag/${e.NEW_TAG}`,
+                        },
+                      ],
+                    },
+                  },
+                ],
+              };
+              const res = await fetch(e.TEAMS_WEBHOOK, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload),
+              });
+              if (!res.ok) {
+                throw new Error(`Teams HTTP ${res.status}`);
+              }
+            })().catch((err) => {
+              console.error(err);
+              process.exit(1);
+            });
+          '

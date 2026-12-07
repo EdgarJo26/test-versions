@@ -1,0 +1,49 @@
+name: AI Version Evaluator (main)
+
+on:
+  pull_request:
+    branches:
+      - main
+    types:
+      - opened
+      - synchronize
+      - reopened
+      - edited
+      - ready_for_review
+
+concurrency:
+  group: ai-version-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+  models: read
+
+jobs:
+  evaluate-version:
+    name: Evaluar incremento de versión (M.F.H)
+    if: >-
+      !github.event.pull_request.draft &&
+      !startsWith(github.event.pull_request.title, 'chore(release):')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Evaluate PR with GitHub Models
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          BASE_BRANCH: ${{ github.event.pull_request.base.ref }}
+          AI_VERSION_MODEL: ${{ vars.AI_VERSION_MODEL || 'openai/gpt-4.1-mini' }}
+          REPO_TYPE: frontend
+          VERSION_FILE: package.json
+        run: node .github/scripts/ai-version-evaluate.mjs
