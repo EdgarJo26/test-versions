@@ -8,6 +8,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import Courses from '@/pages/courses.vue'
 import Index from '@/pages/index.vue'
+import Permissions from '@/pages/permissions.vue'
 import Users from '@/pages/users.vue'
 
 const router = createRouter({
@@ -27,6 +28,11 @@ const router = createRouter({
       path: '/courses',
       name: 'courses',
       component: Courses,
+    },
+    {
+      path: '/permissions',
+      name: 'permissions',
+      component: Permissions,
     },
   ],
 })
