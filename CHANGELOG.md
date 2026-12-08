@@ -2,6 +2,11 @@
 
 Historial de versiones gestionado automáticamente bajo el esquema **M.F.H** (`Manual.Features.Hotfix`).
 
+## [0.6.1] - 2026-12-08
+
+### Hotfixes (PATCH)
+- Permission ([#11](https://github.com/EdgarJo26/test-versions/pull/11)) — @EdgarJo26
+
 ## [0.6.0] - 2026-12-08
 
 ### Features (MINOR)
