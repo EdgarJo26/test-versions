@@ -26,8 +26,14 @@
   },
   "actions": {
     "menu": "Acciones del permiso",
+    "viewPermission": "Ver permiso",
     "editPermission": "Editar permiso",
     "deletePermission": "Eliminar permiso"
+  },
+  "viewModal": {
+    "title": "Detalle del permiso",
+    "edit": "Editar",
+    "close": "Cerrar"
   },
   "formModal": {
     "title": "Agregar permiso",

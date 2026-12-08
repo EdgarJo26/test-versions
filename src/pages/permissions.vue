@@ -119,6 +119,12 @@
 
             <v-list density="compact">
               <v-list-item
+                prepend-icon="mdi-eye-outline"
+                :title="t('permissions.actions.viewPermission')"
+                @click="openViewModal(item)"
+              />
+
+              <v-list-item
                 prepend-icon="mdi-pencil-outline"
                 :title="t('permissions.actions.editPermission')"
                 @click="openEditModal(item)"
@@ -203,6 +209,89 @@
         </v-form>
       </v-card>
     </v-dialog>
+
+    <v-dialog v-model="viewPermissionDialog" max-width="720">
+      <v-card v-if="activePermission" rounded="lg">
+        <v-card-title class="d-flex align-center justify-space-between ga-2 pa-4">
+          <div class="d-flex flex-column">
+            <span class="text-h6 font-weight-bold">{{ t('permissions.viewModal.title') }}</span>
+            <span class="text-body-2 text-medium-emphasis">{{ activePermission.name }}</span>
+          </div>
+
+          <v-chip
+            :color="activePermission.active ? 'success' : undefined"
+            size="small"
+            variant="tonal"
+          >
+            {{ activePermission.active ? t('permissions.status.active') : t('permissions.status.inactive') }}
+          </v-chip>
+        </v-card-title>
+
+        <v-divider />
+
+        <v-card-text class="d-flex flex-column ga-4 pa-4">
+          <v-row>
+            <v-col cols="12" sm="6">
+              <div class="text-caption text-medium-emphasis mb-1">
+                {{ t('permissions.headers.code') }}
+              </div>
+              <v-chip class="permission-code" label size="small" variant="tonal">
+                {{ activePermission.code }}
+              </v-chip>
+            </v-col>
+
+            <v-col cols="12" sm="6">
+              <div class="text-caption text-medium-emphasis mb-1">
+                {{ t('permissions.headers.module') }}
+              </div>
+              <v-chip
+                :color="moduleColor(activePermission.module)"
+                size="small"
+                variant="tonal"
+              >
+                {{ t(`permissions.modules.${activePermission.module}`) }}
+              </v-chip>
+            </v-col>
+
+            <v-col cols="12">
+              <div class="text-caption text-medium-emphasis mb-1">
+                {{ t('permissions.headers.name') }}
+              </div>
+              <div class="text-body-1 font-weight-medium">
+                {{ activePermission.name }}
+              </div>
+            </v-col>
+
+            <v-col cols="12">
+              <div class="text-caption text-medium-emphasis mb-1">
+                {{ t('permissions.headers.description') }}
+              </div>
+              <div class="text-body-2">
+                {{ activePermission.description }}
+              </div>
+            </v-col>
+          </v-row>
+        </v-card-text>
+
+        <v-divider />
+
+        <v-card-actions class="pa-4">
+          <v-spacer />
+
+          <v-btn
+            prepend-icon="mdi-pencil-outline"
+            variant="text"
+            @click="editFromViewModal"
+          >
+            {{ t('permissions.viewModal.edit') }}
+          </v-btn>
+
+          <v-btn color="primary" variant="tonal" @click="closeViewModal">
+            {{ t('permissions.viewModal.close') }}
+          </v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
   </v-container>
 </template>
 
@@ -237,6 +326,8 @@
   const permissionFormDialog = ref(false)
   const permissionFormRef = ref<VFormInstance | null>(null)
   const editingPermissionId = ref<number | null>(null)
+  const viewPermissionDialog = ref(false)
+  const activePermissionId = ref<number | null>(null)
 
   const form = reactive<{
     code: string
@@ -253,6 +344,12 @@
   })
 
   const isEditing = computed(() => editingPermissionId.value !== null)
+
+  const activePermission = computed(() =>
+    activePermissionId.value === null
+      ? null
+      : store.permissions.find(permission => permission.id === activePermissionId.value) ?? null,
+  )
 
   const activeCount = computed(() =>
     store.permissions.filter(permission => permission.active).length,
@@ -338,6 +435,25 @@
     resetPermissionForm()
   }
 
+  function openViewModal (permission: PermissionRecord) {
+    activePermissionId.value = permission.id
+    viewPermissionDialog.value = true
+  }
+
+  function closeViewModal () {
+    viewPermissionDialog.value = false
+    activePermissionId.value = null
+  }
+
+  function editFromViewModal () {
+    if (!activePermission.value) {
+      return
+    }
+    const target = activePermission.value
+    closeViewModal()
+    openEditModal(target)
+  }
+
   async function submitPermissionForm () {
     const result = await permissionFormRef.value?.validate()
     if (!result?.valid) {
@@ -367,10 +483,16 @@
     if (editingPermissionId.value === permission.id) {
       closePermissionFormModal()
     }
+    if (activePermissionId.value === permission.id) {
+      closeViewModal()
+    }
   }
 
   function resetPermissions () {
     store.resetPermissions()
+    if (activePermissionId.value !== null && !activePermission.value) {
+      closeViewModal()
+    }
   }
 </script>
 
