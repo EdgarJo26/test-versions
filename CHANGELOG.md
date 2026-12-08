@@ -2,6 +2,11 @@
 
 Historial de versiones gestionado automáticamente bajo el esquema **M.F.H** (`Manual.Features.Hotfix`).
 
+## [0.6.0] - 2026-12-08
+
+### Features (MINOR)
+- feat: agregar gestión de permisos con interfaz y traducciones ([#10](https://github.com/EdgarJo26/test-versions/pull/10)) — @EdgarJo26
+
 ## [0.5.4] - 2026-12-07
 
 ### Hotfixes (PATCH)
