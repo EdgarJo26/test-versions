@@ -1,0 +1,48 @@
+{
+  "title": "Permisos",
+  "subtitle": "Gestión de {count} permisos del sistema ({active} activos).",
+  "addPermission": "Agregar permiso",
+  "reset": "Restablecer",
+  "search": "Buscar permiso...",
+  "moduleFilter": "Filtrar por módulo",
+  "allModules": "Todos los módulos",
+  "status": {
+    "active": "Activo",
+    "inactive": "Inactivo"
+  },
+  "modules": {
+    "users": "Usuarios",
+    "courses": "Cursos",
+    "permissions": "Permisos",
+    "reports": "Reportes"
+  },
+  "headers": {
+    "code": "Clave",
+    "name": "Nombre",
+    "module": "Módulo",
+    "description": "Descripción",
+    "status": "Estado",
+    "actions": "Acciones"
+  },
+  "actions": {
+    "menu": "Acciones del permiso",
+    "editPermission": "Editar permiso",
+    "deletePermission": "Eliminar permiso"
+  },
+  "formModal": {
+    "title": "Agregar permiso",
+    "editTitle": "Editar permiso",
+    "codeLabel": "Clave",
+    "codePlaceholder": "ej. users.export",
+    "nameLabel": "Nombre",
+    "moduleLabel": "Módulo",
+    "descriptionLabel": "Descripción",
+    "activeLabel": "Permiso activo",
+    "requiredError": "Este campo es obligatorio.",
+    "codeFormatError": "Usa minúsculas, números, puntos, guiones o guiones bajos (ej. users.view).",
+    "codeDuplicateError": "Ya existe un permiso con esta clave.",
+    "cancel": "Cancelar",
+    "save": "Guardar",
+    "update": "Guardar cambios"
+  }
+}

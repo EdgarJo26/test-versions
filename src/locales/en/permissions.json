@@ -1,0 +1,48 @@
+{
+  "title": "Permissions",
+  "subtitle": "Manage {count} system permissions ({active} active).",
+  "addPermission": "Add permission",
+  "reset": "Reset",
+  "search": "Search permission...",
+  "moduleFilter": "Filter by module",
+  "allModules": "All modules",
+  "status": {
+    "active": "Active",
+    "inactive": "Inactive"
+  },
+  "modules": {
+    "users": "Users",
+    "courses": "Courses",
+    "permissions": "Permissions",
+    "reports": "Reports"
+  },
+  "headers": {
+    "code": "Code",
+    "name": "Name",
+    "module": "Module",
+    "description": "Description",
+    "status": "Status",
+    "actions": "Actions"
+  },
+  "actions": {
+    "menu": "Permission actions",
+    "editPermission": "Edit permission",
+    "deletePermission": "Delete permission"
+  },
+  "formModal": {
+    "title": "Add Permission",
+    "editTitle": "Edit Permission",
+    "codeLabel": "Code",
+    "codePlaceholder": "e.g. users.export",
+    "nameLabel": "Name",
+    "moduleLabel": "Module",
+    "descriptionLabel": "Description",
+    "activeLabel": "Active permission",
+    "requiredError": "This field is required.",
+    "codeFormatError": "Use lowercase letters, numbers, dots, hyphens, or underscores (e.g. users.view).",
+    "codeDuplicateError": "A permission with this code already exists.",
+    "cancel": "Cancel",
+    "save": "Save",
+    "update": "Save changes"
+  }
+}

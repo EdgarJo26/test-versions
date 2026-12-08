@@ -20,6 +20,10 @@
           {{ t('nav.courses') }}
         </v-btn>
 
+        <v-btn prepend-icon="mdi-shield-key-outline" to="/permissions" variant="text">
+          {{ t('nav.permissions') }}
+        </v-btn>
+
         <v-menu>
           <template #activator="{ props }">
             <v-btn
