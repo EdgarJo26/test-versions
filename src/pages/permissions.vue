@@ -235,6 +235,7 @@
               <div class="text-caption text-medium-emphasis mb-1">
                 {{ t('permissions.headers.code') }}
               </div>
+
               <v-chip class="permission-code" label size="small" variant="tonal">
                 {{ activePermission.code }}
               </v-chip>
@@ -244,6 +245,7 @@
               <div class="text-caption text-medium-emphasis mb-1">
                 {{ t('permissions.headers.module') }}
               </div>
+
               <v-chip
                 :color="moduleColor(activePermission.module)"
                 size="small"
@@ -257,6 +259,7 @@
               <div class="text-caption text-medium-emphasis mb-1">
                 {{ t('permissions.headers.name') }}
               </div>
+
               <div class="text-body-1 font-weight-medium">
                 {{ activePermission.name }}
               </div>
@@ -266,6 +269,7 @@
               <div class="text-caption text-medium-emphasis mb-1">
                 {{ t('permissions.headers.description') }}
               </div>
+
               <div class="text-body-2">
                 {{ activePermission.description }}
               </div>
