@@ -136,7 +136,7 @@
       </v-data-table>
     </v-card>
 
-    <v-dialog v-model="permissionFormDialog" max-width="560">
+    <v-dialog v-model="permissionFormDialog" max-width="720">
       <v-card rounded="lg">
         <v-card-title class="pa-4 text-h6 font-weight-bold">
           {{ isEditing ? t('permissions.formModal.editTitle') : t('permissions.formModal.title') }}
