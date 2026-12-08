@@ -26,8 +26,14 @@
   },
   "actions": {
     "menu": "Permission actions",
+    "viewPermission": "View permission",
     "editPermission": "Edit permission",
     "deletePermission": "Delete permission"
+  },
+  "viewModal": {
+    "title": "Permission Details",
+    "edit": "Edit",
+    "close": "Close"
   },
   "formModal": {
     "title": "Add Permission",
